@@ -34,3 +34,150 @@ body {
     background: #0056b3;
   }
   
+/* Padding and borders count inside the width, so fields stay within the card. */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.task-list-section {
+  max-width: 500px;
+  margin: 1.5rem auto 0;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.task-filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-filters .filter {
+  margin: 0;
+  padding: 0.5rem;
+  background: #fff;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+.task-filters .filter:hover {
+  background: #f0f0f0;
+}
+
+.task-filters .filter.is-active {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+.task-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.task input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  flex: none;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.task.is-completed .task-title {
+  color: #6b6b6b;
+  text-decoration: line-through;
+}
+
+.task-description,
+.task-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.task-tag {
+  display: inline-block;
+  margin: 0 0 0 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #e7f1ff;
+  color: #004a99;
+  font-size: 0.8rem;
+}
+
+.task-tag:first-child {
+  margin-left: 0;
+}
+
+.task .task-delete {
+  width: auto;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  background: #fff;
+  color: #b00020;
+  border: 1px solid #e0b4bb;
+  flex: none;
+}
+
+.task .task-delete:hover {
+  background: #fdecee;
+}
+
+.task-empty {
+  margin: 1rem 0 0;
+  color: #555;
+}
+
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.task-footer .link-button {
+  width: auto;
+  margin: 0;
+  padding: 0.25rem 0;
+  background: none;
+  color: #0056b3;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.task-footer .link-button:hover {
+  background: none;
+  color: #003d80;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+  }
+}
