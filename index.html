@@ -33,9 +33,24 @@
         <button type="submit">Save Task</button>
       </form>
     </section>
+
+    <section class="task-list-section" aria-labelledby="task-list-heading">
+      <h2 id="task-list-heading">Tasks</h2>
+      <div class="task-filters" role="group" aria-label="Show tasks">
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="task-empty" class="task-empty">No tasks yet. Add one above.</p>
+      <div class="task-footer">
+        <span id="task-count" aria-live="polite"></span>
+        <button type="button" id="clear-completed" class="link-button">Clear completed</button>
+      </div>
+    </section>
   </main>
 
-  <script src="scripts/recurrence.js"></script>
-  <script src="scripts/app.js"></script>
+  <!-- app.js imports recurrence.js itself, so it has to load as a module. -->
+  <script type="module" src="scripts/app.js"></script>
 </body>
 </html>
